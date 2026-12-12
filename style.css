@@ -64,3 +64,13 @@ footer { text-align: center; padding: 2rem; color: #64748b; }
 }
 .socials a:hover { border-color: #38bdf8; text-decoration: none; }
 .socials .soon { color: #64748b; border-style: dashed; }
+
+/* Profile photo */
+.avatar {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #38bdf8;
+  margin-bottom: 1.5rem;
+  display: block;
+}
