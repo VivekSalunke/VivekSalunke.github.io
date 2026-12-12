@@ -89,3 +89,6 @@ footer { text-align: center; padding: 2rem; color: #64748b; }
   border-radius: 999px; border: 1px solid #334155;
   background: #0f172a; color: #7dd3fc;
 }
+
+/* Step 9: highlighted card */
+.card.highlight { border-color: #38bdf8; background: linear-gradient(135deg, #1e293b, #0c4a6e); }
