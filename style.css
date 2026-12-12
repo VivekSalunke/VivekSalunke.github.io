@@ -74,3 +74,18 @@ footer { text-align: center; padding: 2rem; color: #64748b; }
   margin-bottom: 1.5rem;
   display: block;
 }
+
+/* Step 6: tags, lists, skills, education */
+.nav { flex-wrap: wrap; gap: 0.5rem; }
+.sub { margin: 2.5rem 0 1rem; color: #f8fafc; font-size: 1.2rem; }
+.meta { font-size: 0.9rem; color: #64748b !important; }
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+.skills { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card ul { padding-left: 1.2rem; margin: 0.5rem 0 0.75rem; color: #94a3b8; }
+.card li { margin-bottom: 0.35rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.75rem; }
+.tag {
+  font-size: 0.8rem; padding: 0.2rem 0.65rem;
+  border-radius: 999px; border: 1px solid #334155;
+  background: #0f172a; color: #7dd3fc;
+}
