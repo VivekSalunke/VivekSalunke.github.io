@@ -52,3 +52,15 @@ footer { text-align: center; padding: 2rem; color: #64748b; }
   .hero h1 { font-size: 2.2rem; }
   .nav nav a { margin-left: 0.8rem; font-size: 0.9rem; }
 }
+/* Contact section */
+.contact-intro { color: #94a3b8; margin-bottom: 1.5rem; }
+.emails { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; }
+.emails span { color: #64748b; font-size: 0.9rem; }
+.socials { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.socials a, .socials .soon {
+  padding: 0.5rem 1rem;
+  border: 1px solid #334155; border-radius: 999px;
+  background: #1e293b; font-size: 0.95rem;
+}
+.socials a:hover { border-color: #38bdf8; text-decoration: none; }
+.socials .soon { color: #64748b; border-style: dashed; }
