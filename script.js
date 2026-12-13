@@ -521,3 +521,10 @@ if (navBar) {
   window.addEventListener('load', () => { place(); update(); });
   place(); update();
 })();
+
+// ---------- Scroller: expand (show all labels) while hovered ----------
+const scroller = document.querySelector('.rail-right.scroller');
+if (scroller) {
+  scroller.addEventListener('mouseenter', () => scroller.classList.add('expanded'));
+  scroller.addEventListener('mouseleave', () => scroller.classList.remove('expanded'));
+}

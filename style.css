@@ -941,3 +941,13 @@ html.light .rail-right .sc-mark.active { color: #fff; }
 }
 @keyframes scPop { 0% { scale: 1; } 60% { scale: 1.5; } 100% { scale: 1.2; } }
 @media (prefers-reduced-motion: reduce) { .rail-right .sc-mark.active { animation: none; } }
+
+/* ===== Scroller fixes: keep markers centred when zoomed; show all labels on hover ===== */
+@media (min-width: 1400px) {
+  .rail-right .sc-mark { transform: none; translate: -50% -50%; }
+  .rail-right.scroller { background: transparent; }
+  .rail-right.scroller.expanded .sc-track { width: 6px; }
+  .rail-right.scroller.expanded .sc-mark { scale: 1.25; }
+  .rail-right.scroller.expanded .sc-mark.active { scale: 1.45; }
+  .rail-right.scroller.expanded .sc-mark::before { opacity: 1 !important; transform: none !important; }
+}
