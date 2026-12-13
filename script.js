@@ -326,3 +326,77 @@ document.querySelectorAll('#skills .tag').forEach(tag => {
   const cls = logos[tag.textContent.trim()];
   if (cls && !tag.querySelector('i')) tag.insertAdjacentHTML('afterbegin', `<i class="devicon-${cls}" aria-hidden="true"></i>`);
 });
+
+// ---------- Batch B1: time-of-day greeting ----------
+const heroEl = document.querySelector('.hero');
+if (heroEl) {
+  const h = new Date().getHours();
+  const [icon, text] =
+    h < 5  ? ['fa-moon', 'Good night'] :
+    h < 12 ? ['fa-sun', 'Good morning'] :
+    h < 17 ? ['fa-cloud-sun', 'Good afternoon'] :
+    h < 21 ? ['fa-cloud-moon', 'Good evening'] : ['fa-moon', 'Good night'];
+  const greet = document.createElement('div');
+  greet.className = 'greet';
+  greet.innerHTML = `<i class="fa-solid ${icon} wx-bob" aria-hidden="true"></i>${text}, welcome!`;
+  const av = heroEl.querySelector('.avatar');
+  av ? av.after(greet) : heroEl.prepend(greet);
+}
+
+// ---------- Batch B1: animated weather icons on research interests ----------
+const wxIcons = {
+  'Numerical Weather Prediction': ['fa-cloud-sun-rain', 'wx-bob'],
+  'Data Assimilation': ['fa-satellite', 'wx-orbit'],
+  'AI-Driven Weather Forecasting': ['fa-brain', 'wx-pulse'],
+  'Mesoscale Modeling': ['fa-wind', 'wx-drift'],
+  'Climate Data Analytics': ['fa-temperature-half', 'wx-pulse'],
+  'Weather Extremes': ['fa-bolt', 'wx-flash'],
+  'Renewable Energy Forecasting': ['fa-solar-panel', 'wx-bob'],
+  'Earth System Modeling': ['fa-earth-asia', 'wx-spin']
+};
+document.querySelectorAll('#research > .tags .tag').forEach(tag => {
+  const m = wxIcons[tag.textContent.trim()];
+  if (m && !tag.querySelector('i')) tag.insertAdjacentHTML('afterbegin', `<i class="fa-solid ${m[0]} ${m[1]}" aria-hidden="true"></i>`);
+});
+
+// ---------- Batch B1: 3D globe (loads only when Research is near) ----------
+const globeEl = document.getElementById('globe');
+if (globeEl && 'IntersectionObserver' in window) {
+  const gio = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    gio.disconnect();
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/globe.gl@2.27';
+    sc.onload = initGlobe;
+    sc.onerror = () => globeEl.remove();
+    document.head.appendChild(sc);
+  }, { rootMargin: '400px' });
+  gio.observe(globeEl);
+}
+
+function initGlobe() {
+  const places = [
+    { name: 'Solapur', lat: 17.66, lng: 75.91, color: '#38bdf8' },
+    { name: 'IIT Bhubaneswar', lat: 20.30, lng: 85.82, color: '#f472b6' }
+  ];
+  const g = Globe()(globeEl)
+    .width(globeEl.clientWidth).height(globeEl.clientHeight)
+    .backgroundColor('rgba(0,0,0,0)')
+    .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
+    .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
+    .atmosphereColor('#38bdf8').atmosphereAltitude(0.22)
+    .labelsData(places).labelLat('lat').labelLng('lng').labelText('name')
+    .labelSize(1.6).labelDotRadius(0.5).labelColor(d => d.color).labelResolution(2)
+    .ringsData([{ lat: 20.5, lng: 84.6 }])
+    .ringColor(() => t => `rgba(167,139,250,${1 - t})`)
+    .ringMaxRadius(5).ringPropagationSpeed(1.5).ringRepeatPeriod(1400)
+    .arcsData([{ startLat: 17.66, startLng: 75.91, endLat: 20.30, endLng: 85.82 }])
+    .arcColor(() => ['#38bdf8', '#f472b6']).arcStroke(0.6).arcAltitude(0.15)
+    .arcDashLength(0.5).arcDashGap(0.25).arcDashAnimateTime(2200);
+  g.pointOfView({ lat: 19, lng: 81, altitude: 1.9 });
+  const c = g.controls();
+  c.autoRotate = !reduceMotion;
+  c.autoRotateSpeed = 0.5;
+  c.enableZoom = false;
+  window.addEventListener('resize', () => g.width(globeEl.clientWidth));
+}

@@ -418,3 +418,54 @@ h2.visible i { animation: pop 0.6s ease; }
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em;
   background: rgba(56,189,248,0.12); color: var(--c1); }
 .tl-content h3 { margin-bottom: 0.25rem; }
+
+/* ===== Batch B1 ===== */
+/* Greeting */
+.greet { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+  padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+  background: rgba(251,191,36,0.12); color: var(--c5); border: 1px solid rgba(251,191,36,0.3); }
+
+/* Weather icon animations */
+.wx-bob   { animation: wxBob 2.4s ease-in-out infinite; }
+.wx-spin  { animation: wxSpin 8s linear infinite; }
+.wx-flash { animation: wxFlash 2.5s infinite; }
+.wx-drift { animation: wxDrift 2.2s ease-in-out infinite; }
+.wx-pulse { animation: wxPulse 2s ease-in-out infinite; }
+.wx-orbit { animation: wxOrbit 4s ease-in-out infinite; }
+@keyframes wxBob   { 50% { transform: translateY(-3px); } }
+@keyframes wxSpin  { to { transform: rotate(360deg); } }
+@keyframes wxFlash { 0%, 90%, 100% { opacity: 1; } 93% { opacity: 0.2; } 96% { opacity: 1; } 98% { opacity: 0.3; } }
+@keyframes wxDrift { 50% { transform: translateX(3px); } }
+@keyframes wxPulse { 50% { transform: scale(1.18); } }
+@keyframes wxOrbit { 50% { transform: rotate(-15deg) translateY(-2px); } }
+
+/* Globe */
+.globe { height: 380px; margin-bottom: 0.25rem; cursor: grab; }
+.globe:active { cursor: grabbing; }
+.globe-caption { text-align: center; color: #94a3b8; font-size: 0.9rem; margin-bottom: 2rem; }
+.globe-caption i { color: var(--c3); margin-right: 0.3rem; }
+@media (max-width: 768px) { .globe { height: 300px; } }
+@media (hover: none) { .globe { pointer-events: none; } }
+
+/* Browser-frame previews */
+.browser { margin: -0.25rem 0 1rem; border-radius: 10px; overflow: hidden;
+  border: 1px solid #334155; background: #0f172a; }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 0.45rem 0.7rem; background: #1e293b; }
+.browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: #f87171; }
+.browser-bar span:nth-child(2) { background: #fbbf24; }
+.browser-bar span:nth-child(3) { background: #34d399; }
+.browser-bar em { flex: 1; margin-left: 0.5rem; padding: 0.1rem 0.6rem; border-radius: 6px;
+  font-style: normal; font-size: 0.75rem; color: #94a3b8; background: #0f172a; }
+.browser img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  object-position: top; transition: object-position 4s ease; }
+.card:hover .browser img { object-position: bottom; }
+
+/* GitHub graph */
+.gh-card { margin-top: 1.5rem; }
+.gh-chart { margin: 0.75rem 0; padding: 0.75rem; border-radius: 10px; background: #f8fafc; overflow-x: auto; }
+.gh-chart img { display: block; min-width: 640px; width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-bob, .wx-spin, .wx-flash, .wx-drift, .wx-pulse, .wx-orbit { animation: none; }
+  .card:hover .browser img { object-position: top; }
+}
