@@ -633,3 +633,25 @@ html.light body {
 html.light .card, html.light .stat { background: rgba(255,255,255,0.86); }
 html.light .nav { background: rgba(255,255,255,0.88); }
 html.light .bg-anim .blob { opacity: 0.4; }
+
+/* ===== Content Creation: VTechFlow ===== */
+#content h2 i { color: var(--c3); }
+.creator { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; padding: 1.75rem; }
+.creator-logo { width: 110px; height: 110px; border-radius: 24px; display: grid; place-items: center;
+  font-size: 2.6rem; font-weight: 900; letter-spacing: -0.02em; color: #fff;
+  background: linear-gradient(135deg, #ef4444, #a855f7, #0ea5e9);
+  box-shadow: 0 12px 30px rgba(239,68,68,0.35); animation: wxBob 3s ease-in-out infinite; }
+.creator-info p { margin-bottom: 0.6rem; }
+.creator-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
+.creator-links a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem;
+  border-radius: 999px; font-weight: 600; color: #fff; transition: transform 0.2s, box-shadow 0.2s; }
+.creator-links a:hover { transform: translateY(-2px); text-decoration: none; }
+.creator-links .yt { background: #ff0000; box-shadow: 0 6px 18px rgba(255,0,0,0.3); }
+.creator-links .fb { background: #1877f2; box-shadow: 0 6px 18px rgba(24,119,242,0.3); }
+html.light .creator-links a { color: #fff; }
+@media (max-width: 600px) {
+  .creator { grid-template-columns: 1fr; text-align: center; }
+  .creator-logo { margin: 0 auto; }
+  .creator .tags, .creator-links { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .creator-logo { animation: none; } }
