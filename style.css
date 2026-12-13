@@ -158,3 +158,13 @@ h2 i { color: #38bdf8; margin-right: 0.6rem; font-size: 0.9em; }
   .hero > * { animation: none; }
   .card, .card:hover, .socials a:hover { transition: none; transform: none; }
 }
+
+/* Fix: keep header and mobile menu above page content */
+.nav { z-index: 1000; }
+@media (max-width: 768px) {
+  #site-nav {
+    background: #0f172a;
+    z-index: 1000;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  }
+}
