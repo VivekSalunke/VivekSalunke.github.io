@@ -400,3 +400,25 @@ function initGlobe() {
   c.enableZoom = false;
   window.addEventListener('resize', () => g.width(globeEl.clientWidth));
 }
+
+// ---------- Batch B2: light/dark theme toggle ----------
+const navBar = document.querySelector('.nav');
+if (navBar) {
+  const tb = document.createElement('button');
+  tb.className = 'theme-btn';
+  let turns = 0;
+  const paint = () => {
+    const light = document.documentElement.classList.contains('light');
+    tb.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    tb.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  };
+  tb.addEventListener('click', () => {
+    const light = document.documentElement.classList.toggle('light');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    turns++;
+    tb.style.transform = `rotate(${turns * 360}deg)`;
+    paint();
+  });
+  paint();
+  navBar.appendChild(tb);
+}
