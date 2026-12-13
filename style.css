@@ -934,7 +934,6 @@ html.light .rail-right .sc-mark.active { color: #fff; }
                 box-shadow 0.3s, border-color 0.3s, scale 0.35s cubic-bezier(.34,1.56,.64,1);
   }
   .rail-right.scroller:hover .sc-mark { scale: 1.25; }
-  .rail-right.scroller:hover .sc-mark::before { opacity: 1; transform: none; }
 
   .rail-right .sc-mark.active { scale: 1.2; animation: scPop 0.5s cubic-bezier(.34,1.56,.64,1); }
   .rail-right.scroller:hover .sc-mark.active { scale: 1.45; }
@@ -967,4 +966,15 @@ html.light .rail-right .sc-mark.active { color: #fff; }
   }
   .rail-right.scroller .sc-mark:hover::after,
   .rail-right.scroller .sc-mark.active::after { opacity: 1; }
+}
+
+/* ===== Scroller labels: muted gradient in dark mode ===== */
+@media (min-width: 1400px) {
+  html:not(.light) .rail-right.scroller .sc-mark::before {
+    background: linear-gradient(135deg, #155e75, #4c1d95, #831843);
+    color: #f1f5f9;
+    border: 1px solid rgba(167,139,250,0.35);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  }
+  html:not(.light) .rail-right.scroller .sc-mark::after { border-left-color: #831843; }
 }
