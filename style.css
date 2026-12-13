@@ -889,3 +889,36 @@ html.light .globe-controls button:hover { color: #fff; }
 html.light .rail-left a { color: #64748b; }
 html.light .rail-right span { background: #cbd5e1; }
 html.light .rail-right a::before { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+
+/* ===== Stat icons ===== */
+.stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; }
+.stat-icon { width: 54px; height: 54px; margin-bottom: 0.6rem; border-radius: 16px;
+  display: grid; place-items: center; font-size: 1.4rem; color: #fff;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3); animation: wxBob 3s ease-in-out infinite; }
+.stat:nth-child(2) .stat-icon { animation-delay: -0.75s; }
+.stat:nth-child(3) .stat-icon { animation-delay: -1.5s; }
+.stat:nth-child(4) .stat-icon { animation-delay: -2.25s; }
+@media (prefers-reduced-motion: reduce) { .stat-icon { animation: none; } }
+
+/* ===== Right-side progress scroller ===== */
+@media (min-width: 1400px) {
+  .rail-right.scroller { display: block; top: 18vh; bottom: 18vh; transform: none; width: 38px; }
+  .sc-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%);
+    border-radius: 3px; background: rgba(148,163,184,0.2); overflow: hidden; }
+  .sc-fill { width: 100%; height: 0; background: linear-gradient(180deg, var(--c1), var(--c2), var(--c3));
+    box-shadow: 0 0 10px var(--c2); }
+  .rail-right .sc-mark { position: absolute; left: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 0.75rem; color: #94a3b8; background: #0f172a; border: 1px solid #334155;
+    transition: width 0.3s, height 0.3s, font-size 0.3s, color 0.3s, background 0.3s, box-shadow 0.3s, border-color 0.3s; }
+  .rail-right .sc-mark.passed { color: var(--c1); border-color: rgba(56,189,248,0.5); }
+  .rail-right .sc-mark:hover { color: #fff; border-color: var(--c2); }
+  .rail-right .sc-mark.active { width: 38px; height: 38px; font-size: 0.95rem; color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); box-shadow: 0 0 16px var(--c2); }
+  .rail-right .sc-mark::before { right: calc(100% + 10px); }
+  .rail-right .sc-mark.active::before { opacity: 1; transform: none; }
+}
+html.light .sc-track { background: rgba(15,23,42,0.1); }
+html.light .rail-right .sc-mark { background: #fff; border-color: #cbd5e1; color: #64748b; }
+html.light .rail-right .sc-mark.active { color: #fff; }

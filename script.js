@@ -482,24 +482,42 @@ if (navBar) {
   ).join('');
   document.body.appendChild(left);
 
-  // Right: one dot per section, built from the menu links
+
+  // Right: vertical progress scroller with section icons
   const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
-  const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if (!secs.length) return;                      // detail pages: no section dots
+  const items = navLinks.map(a => {
+    const sec = document.querySelector(a.getAttribute('href'));
+    if (!sec) return null;
+    const ic = sec.querySelector('h2 i');
+    return { a, sec, icon: ic ? ic.className : 'fa-solid fa-circle' };
+  }).filter(Boolean);
+  if (!items.length) return;                      // detail pages: no scroller
+
   const right = document.createElement('nav');
-  right.className = 'rail rail-right';
+  right.className = 'rail rail-right scroller';
   right.setAttribute('aria-label', 'Section shortcuts');
-  right.innerHTML = navLinks.map(a =>
-    `<a href="${a.getAttribute('href')}" data-label="${a.textContent.trim()}" aria-label="${a.textContent.trim()}"><span></span></a>`
+  right.innerHTML = '<div class="sc-track"><div class="sc-fill"></div></div>' + items.map(it =>
+    `<a href="${it.a.getAttribute('href')}" class="sc-mark" data-label="${it.a.textContent.trim()}" aria-label="${it.a.textContent.trim()}"><i class="${it.icon}" aria-hidden="true"></i></a>`
   ).join('');
   document.body.appendChild(right);
 
-  const dots = [...right.querySelectorAll('a')];
+  const fill = right.querySelector('.sc-fill');
+  const marks = [...right.querySelectorAll('.sc-mark')];
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+  // Place each marker along the track in proportion to its section's position
+  const place = () => items.forEach((it, i) => {
+    const f = Math.min(1, Math.max(0, (it.sec.offsetTop - 140) / maxScroll()));
+    marks[i].style.top = (f * 100) + '%';
+  });
   const update = () => {
-    let cur = '';
-    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
-    dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + cur));
+    fill.style.height = Math.min(100, window.scrollY / maxScroll() * 100) + '%';
+    let cur = -1;
+    items.forEach((it, i) => { if (window.scrollY >= it.sec.offsetTop - 140) cur = i; });
+    marks.forEach((m, i) => { m.classList.toggle('active', i === cur); m.classList.toggle('passed', i < cur); });
   };
   window.addEventListener('scroll', update, { passive: true });
-  update();
+  window.addEventListener('resize', () => { place(); update(); });
+  window.addEventListener('load', () => { place(); update(); });
+  place(); update();
 })();
