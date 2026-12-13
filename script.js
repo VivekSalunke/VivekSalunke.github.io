@@ -466,3 +466,40 @@ if (navBar) {
   paint();
   navBar.appendChild(tb);
 }
+
+// ---------- Side rails (wide screens only; shown via CSS) ----------
+(() => {
+  // Left: social icons
+  const left = document.createElement('div');
+  left.className = 'rail rail-left';
+  left.innerHTML = [
+    ['https://www.linkedin.com/in/vivek-salunke-open/', 'fa-brands fa-linkedin', 'LinkedIn'],
+    ['https://github.com/VivekSalunke', 'fa-brands fa-github', 'GitHub'],
+    ['https://youtube.com/@VtechFlow', 'fa-brands fa-youtube', 'YouTube'],
+    ['mailto:avector134@gmail.com', 'fa-solid fa-envelope', 'Email']
+  ].map(([href, icon, label]) =>
+    `<a href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} aria-label="${label}" title="${label}"><i class="${icon}"></i></a>`
+  ).join('');
+  document.body.appendChild(left);
+
+  // Right: one dot per section, built from the menu links
+  const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!secs.length) return;                      // detail pages: no section dots
+  const right = document.createElement('nav');
+  right.className = 'rail rail-right';
+  right.setAttribute('aria-label', 'Section shortcuts');
+  right.innerHTML = navLinks.map(a =>
+    `<a href="${a.getAttribute('href')}" data-label="${a.textContent.trim()}" aria-label="${a.textContent.trim()}"><span></span></a>`
+  ).join('');
+  document.body.appendChild(right);
+
+  const dots = [...right.querySelectorAll('a')];
+  const update = () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+    dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + cur));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
