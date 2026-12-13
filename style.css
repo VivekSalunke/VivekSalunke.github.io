@@ -730,3 +730,44 @@ html.light #site-nav a.active { background: rgba(124,58,237,0.08); box-shadow: 0
 @media (max-width: 768px) {
   #site-nav a { margin: 0.15rem 0; padding: 0.75rem 0.75rem; }
 }
+
+/* ===== Hover box v2: gradient border + pink/violet glow ===== */
+.logo, #site-nav a, .proj-actions a, .back, .details-link, .emails a,
+.card a:not(.btn):not(.proj-cover):not(.yt):not(.fb) {
+  border: 1px solid transparent;
+}
+
+.logo:hover, #site-nav a:hover, .proj-actions a:hover, .back:hover, .details-link:hover, .emails a:hover,
+.card a:not(.btn):not(.proj-cover):not(.yt):not(.fb):hover {
+  color: #fff;
+  background:
+    linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.85)) padding-box,
+    linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6) border-box;
+  box-shadow: 0 0 16px rgba(244,114,182,0.35), 0 0 30px rgba(167,139,250,0.25);
+  text-shadow: 0 0 10px rgba(244,114,182,0.55);
+}
+
+#site-nav a.active {
+  color: #f8fafc;
+  background:
+    linear-gradient(rgba(30,27,75,0.9), rgba(30,27,75,0.9)) padding-box,
+    linear-gradient(90deg, rgba(56,189,248,0.6), rgba(167,139,250,0.6), rgba(244,114,182,0.6)) border-box;
+  box-shadow: none;
+}
+
+/* Light theme */
+html.light .logo:hover, html.light #site-nav a:hover, html.light .proj-actions a:hover,
+html.light .back:hover, html.light .details-link:hover, html.light .emails a:hover,
+html.light .card a:not(.btn):not(.proj-cover):not(.yt):not(.fb):hover {
+  color: var(--c2); text-shadow: none;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #0284c7, #7c3aed, #db2777) border-box;
+  box-shadow: 0 0 14px rgba(219,39,119,0.2), 0 0 26px rgba(124,58,237,0.15);
+}
+html.light #site-nav a.active {
+  color: var(--c2);
+  background:
+    linear-gradient(#f5f3ff, #f5f3ff) padding-box,
+    linear-gradient(90deg, rgba(2,132,199,0.5), rgba(124,58,237,0.5), rgba(219,39,119,0.5)) border-box;
+}
