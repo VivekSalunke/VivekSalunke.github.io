@@ -114,3 +114,44 @@ const onScroll = () => {
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+// ---------- Horizontal carousels (Skills, Projects, Certifications) ----------
+document.querySelectorAll('#skills .skills, #projects .grid, #certs .grid').forEach(track => {
+  const wrap = document.createElement('div');
+  wrap.className = 'carousel';
+  track.parentNode.insertBefore(wrap, track);
+  wrap.appendChild(track);
+  track.classList.add('carousel-track');
+  track.setAttribute('tabindex', '0');
+
+  const makeBtn = (cls, icon, label) => {
+    const b = document.createElement('button');
+    b.className = 'carousel-btn ' + cls;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+    wrap.appendChild(b);
+    return b;
+  };
+  const prev = makeBtn('prev', 'fa-chevron-left', 'Scroll left');
+  const next = makeBtn('next', 'fa-chevron-right', 'Scroll right');
+
+  // Scroll by one card width (+ gap)
+  const step = () => {
+    const card = track.firstElementChild;
+    return card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+  };
+  const behavior = reduceMotion ? 'auto' : 'smooth';
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+
+  // Hide buttons at the ends, or entirely when everything fits
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+    wrap.classList.toggle('no-scroll', max <= 0);
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
