@@ -978,3 +978,11 @@ html.light .rail-right .sc-mark.active { color: #fff; }
   }
   html:not(.light) .rail-right.scroller .sc-mark::after { border-left-color: #831843; }
 }
+
+/* Light theme: keep the gradient on the active scroller marker */
+html.light .rail-right .sc-mark.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+  box-shadow: 0 0 16px rgba(124,58,237,0.5);
+}
