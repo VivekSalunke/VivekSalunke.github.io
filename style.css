@@ -689,3 +689,44 @@ html.light .hero {
   .hero > *:not(.avatar) { grid-column: 1; }
   .hero .greet, .hero .btn { justify-self: center; }
 }
+
+/* ===== Glowing-box hover for links (replaces underlines) ===== */
+a:hover { text-decoration: none; }
+
+/* Give text links a little padding (cancelled by negative margin, so nothing shifts) */
+.logo, .proj-actions a, .back, .details-link, .emails a,
+.card a:not(.btn):not(.proj-cover):not(.yt):not(.fb) {
+  border-radius: 8px; padding: 0.2rem 0.5rem; margin: -0.2rem -0.5rem;
+  transition: background 0.25s, box-shadow 0.25s, color 0.25s, text-shadow 0.25s;
+}
+/* Menu links: real padding, tighter spacing so the total gap stays similar */
+#site-nav a { border-radius: 8px; padding: 0.4rem 0.75rem; margin-left: 0.5rem;
+  transition: background 0.25s, box-shadow 0.25s, color 0.25s, text-shadow 0.25s; }
+#site-nav a::after { display: none !important; }
+
+/* The glow */
+.logo:hover, #site-nav a:hover, .proj-actions a:hover, .back:hover, .details-link:hover, .emails a:hover,
+.card a:not(.btn):not(.proj-cover):not(.yt):not(.fb):hover {
+  color: #f8fafc;
+  background: rgba(56,189,248,0.12);
+  box-shadow: 0 0 0 1px rgba(56,189,248,0.5), 0 0 18px rgba(56,189,248,0.45), inset 0 0 12px rgba(167,139,250,0.15);
+  text-shadow: 0 0 10px rgba(56,189,248,0.6);
+}
+/* Current section in the menu: soft violet box */
+#site-nav a.active { color: var(--c1); background: rgba(167,139,250,0.14);
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.45); }
+
+/* Light theme version */
+html.light .logo:hover, html.light #site-nav a:hover, html.light .proj-actions a:hover,
+html.light .back:hover, html.light .details-link:hover, html.light .emails a:hover,
+html.light .card a:not(.btn):not(.proj-cover):not(.yt):not(.fb):hover {
+  color: var(--c2); text-shadow: none;
+  background: rgba(2,132,199,0.08);
+  box-shadow: 0 0 0 1px rgba(2,132,199,0.45), 0 0 16px rgba(124,58,237,0.25);
+}
+html.light #site-nav a.active { background: rgba(124,58,237,0.08); box-shadow: 0 0 0 1px rgba(124,58,237,0.35); }
+
+/* Mobile menu: full-width rows keep their spacing */
+@media (max-width: 768px) {
+  #site-nav a { margin: 0.15rem 0; padding: 0.75rem 0.75rem; }
+}
