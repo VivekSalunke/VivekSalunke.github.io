@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Vivek Salunke</title>
+  <meta name="description" content="Projects by Vivek Salunke: AVSurge, VacancyDisha, Expense Manager, With Me and ShopEX — web platforms and Android apps.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">Vivek Salunke</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav id="site-nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#research">Research</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <a href="index.html#projects" class="back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to portfolio</a>
+      <h1>Projects</h1>
+      <p>Web platforms and Android apps I've designed and built end to end, from database and backend to UI and AI features.</p>
+      <div class="filters" id="jump"></div>
+    </section>
+
+    <section id="project-list-section">
+      <div id="project-list"></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Vivek Salunke</footer>
+
+  <script>
+    const projects = [
+      { id: 'avsurge', name: 'AVSurge', type: 'Web app', icon: 'fa-laptop-code', g: ['#0ea5e9', '#7c3aed'],
+        tagline: 'Technology discovery & comparison platform', status: 'Live · public-facing',
+        summary: 'A platform for exploring smartphones, tablets, laptops, PCs and related consumer tech, with product information, news, side-by-side comparisons and buying guidance.',
+        highlights: [
+          'Responsive interface built with Next.js App Router, React, TypeScript and Tailwind CSS',
+          'Search, filters, product comparisons, wishlists, leaderboards and admin panels',
+          'API routes and server-side logic for product search, price alerts and scheduled jobs',
+          'AI-powered comparison and recommendation features',
+          'Supabase PostgreSQL for device catalogues, specifications, pricing, reviews and alerts',
+          'Deployed on Vercel with GitHub Actions CI/CD and hCaptcha bot protection'
+        ],
+        tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Vercel', 'GitHub Actions'],
+        links: [['Visit avsurge.com', 'https://avsurge.com', 'fa-solid fa-arrow-up-right-from-square']] },
+
+      { id: 'vacancydisha', name: 'VacancyDisha', type: 'Web app', icon: 'fa-briefcase', g: ['#f59e0b', '#db2777'],
+        tagline: 'Government job openings platform', status: 'Live',
+        summary: 'An India-first website that brings government recruitment openings into one clear, searchable place.',
+        highlights: [
+          'India-first listings of government job openings, starting with central government recruitment',
+          'AI-assisted extraction of vacancy details, published only after admin approval',
+          'Next.js front end with a Supabase database',
+          'Deployed through GitHub and Vercel'
+        ],
+        tech: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Vercel', 'AI extraction'],
+        links: [['Visit vacancydisha.com', 'https://vacancydisha.com', 'fa-solid fa-arrow-up-right-from-square']] },
+
+      { id: 'expense-manager', name: 'Expense Manager', type: 'Android app', icon: 'fa-wallet', g: ['#10b981', '#0ea5e9'],
+        tagline: 'Personal finance Android application', status: 'Self-directed project',
+        summary: 'A feature-rich personal finance app covering everyday spending through to investments and net worth, with an AI assistant built in.',
+        highlights: [
+          'Transactions, accounts, credit cards, loans and EMIs, budgets, investments, goals, reports and net-worth tracking',
+          'AI financial assistant via OpenRouter with custom prompts, query parsing and a rule-based fallback',
+          'Automatic bank SMS transaction parsing with a review queue for pending transactions',
+          'Recurring transactions and scheduled bill/EMI reminders with WorkManager',
+          'Biometric lock, encrypted PIN storage, and local backup, import and export'
+        ],
+        tech: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'MVVM', 'Clean Architecture', 'Coroutines & Flow', 'WorkManager', 'OpenRouter'],
+        links: [['View on GitHub', 'https://github.com/VivekSalunke/ExpenseManager', 'fa-brands fa-github']] },
+
+      { id: 'with-me', name: 'With Me', type: 'Android app', icon: 'fa-hand-holding-heart', g: ['#8b5cf6', '#ec4899'],
+        tagline: 'AI-assisted companion & contextual support platform', status: 'Self-directed project',
+        summary: 'An Android app with an AI companion, Lumi, that brings AI assistance, human assistance and community interaction together in one place.',
+        highlights: [
+          'Combines AI assistance, human assistance and community interaction in a single platform',
+          'Adaptive Compose UI with dashboard, chat, tasks, search, onboarding and settings screens',
+          'Context engine with memory retrieval, context scoring and filtering, event processing and prompt construction',
+          'Task-oriented AI agent workflows, with LLM calls via Ktor and OpenRouter',
+          'Explored Android AppFunctions for system-level AI integration'
+        ],
+        tech: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Hilt', 'Room', 'MVVM', 'Clean Architecture', 'Ktor', 'OpenRouter'],
+        links: [['View on GitHub', 'https://github.com/VivekSalunke/WithMe', 'fa-brands fa-github']] },
+
+      { id: 'shopex', name: 'ShopEX', type: 'Android app', icon: 'fa-store', g: ['#ec4899', '#f59e0b'],
+        tagline: 'Shop management & business analytics', status: 'Self-directed project',
+        summary: 'A business app for shop owners to run customers, products, inventory and sales, with analytics and reliable offline-first sync.',
+        highlights: [
+          'Manages customers, products, inventory, sales, transactions and stock movements',
+          'Dashboards and reports with sales summaries, business metrics, stock history and trends',
+          'Offline-first: Room as the local source of truth, synced to Firebase Firestore',
+          'Sync queue with WorkManager and conflict resolution when connectivity returns',
+          'Google sign-in, PDF reports, receipts, data export, notifications and Crashlytics',
+          'Unit and instrumentation tests with JUnit, Mockito and AndroidX testing tools'
+        ],
+        tech: ['Kotlin', 'Room', 'Firebase Firestore', 'Firebase Auth', 'MVVM', 'WorkManager', 'JUnit', 'Mockito'],
+        links: [] }
+    ];
+
+    document.getElementById('jump').innerHTML = projects.map(p =>
+      `<a class="filter" href="#${p.id}">${p.name}</a>`).join('');
+
+    document.getElementById('project-list').innerHTML = projects.map(p => `
+      <article class="card proj-detail" id="${p.id}">
+        <div class="proj-cover" style="--g1:${p.g[0]};--g2:${p.g[1]}">
+          <span class="proj-type">${p.type}</span>
+          <i class="fa-solid ${p.icon}" aria-hidden="true"></i>
+          <img src="images/projects/${p.id}.jpg" alt="${p.name} screenshot" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="proj-info">
+          <h2>${p.name}</h2>
+          <p class="tagline">${p.tagline}</p>
+          <span class="status"><i class="fa-solid fa-circle" aria-hidden="true"></i>${p.status}</span>
+          <p class="summary">${p.summary}</p>
+          <h4>Highlights</h4>
+          <ul>${p.highlights.map(h => `<li>${h}</li>`).join('')}</ul>
+          <h4>Tech stack</h4>
+          <div class="tags">${p.tech.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          ${p.links.length ? `<div class="proj-links">${p.links.map(l =>
+            `<a class="btn" href="${l[1]}" target="_blank" rel="noopener"><i class="${l[2]}" aria-hidden="true"></i> ${l[0]}</a>`).join('')}</div>` : ''}
+        </div>
+      </article>`).join('');
+  </script>
+</body>
+</html>
