@@ -528,3 +528,11 @@ if (scroller) {
   scroller.addEventListener('mouseenter', () => scroller.classList.add('expanded'));
   scroller.addEventListener('mouseleave', () => scroller.classList.remove('expanded'));
 }
+
+// ---------- Stylish header logo ----------
+const logoEl = document.querySelector('.logo');
+if (logoEl && !logoEl.querySelector('.logo-mark')) {
+  logoEl.setAttribute('aria-label', 'Vivek Salunke — home');
+  logoEl.innerHTML = '<span class="logo-mark" aria-hidden="true">VS</span>' +
+                     '<span class="logo-text">Vivek <b>Salunke</b></span>';
+}

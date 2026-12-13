@@ -986,3 +986,18 @@ html.light .rail-right .sc-mark.active {
   background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
   box-shadow: 0 0 16px rgba(124,58,237,0.5);
 }
+
+/* ===== Stylish header logo ===== */
+.logo { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 600; letter-spacing: 0.01em; }
+.logo-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  font-size: 0.95rem; font-weight: 900; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+  background: conic-gradient(from var(--angle), var(--c1), var(--c2), var(--c3), var(--c5), var(--c1));
+  box-shadow: 0 0 16px rgba(167,139,250,0.45);
+  animation: spin 6s linear infinite; transition: transform 0.3s; }
+.logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.logo-text { font-size: 1.1rem; }
+.logo-text b { font-weight: 800;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 400px) { .logo-text { display: none; } }
+@media (prefers-reduced-motion: reduce) { .logo-mark { animation: none; } }
