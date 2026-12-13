@@ -115,7 +115,13 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// ---------- Horizontal carousels (Skills, Projects, Certifications) ----------
+// ---------- Horizontal carousels (infinite loop + autoplay) ----------
+const addGlow = card => card.addEventListener('mousemove', e => {
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+  card.style.setProperty('--my', e.clientY - rect.top + 'px');
+});
+
 document.querySelectorAll('#skills .skills, #projects .grid, #certs .grid').forEach(track => {
   const wrap = document.createElement('div');
   wrap.className = 'carousel';
@@ -132,26 +138,81 @@ document.querySelectorAll('#skills .skills, #projects .grid, #certs .grid').forE
     wrap.appendChild(b);
     return b;
   };
-  const prev = makeBtn('prev', 'fa-chevron-left', 'Scroll left');
-  const next = makeBtn('next', 'fa-chevron-right', 'Scroll right');
+  const prev = makeBtn('prev', 'fa-chevron-left', 'Previous');
+  const next = makeBtn('next', 'fa-chevron-right', 'Next');
 
-  // Scroll by one card width (+ gap)
-  const step = () => {
-    const card = track.firstElementChild;
-    return card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
-  };
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 20;
+  const step = () => track.firstElementChild.getBoundingClientRect().width + gap();
+  const visibleCount = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const fits = () => track.scrollWidth <= track.clientWidth + 2;
+  const jump = left => track.scrollTo({ left, behavior: 'instant' });
   const behavior = reduceMotion ? 'auto' : 'smooth';
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
 
-  // Hide buttons at the ends, or entirely when everything fits
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth - 2;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
-    wrap.classList.toggle('no-scroll', max <= 0);
+  // Add hidden copies when there are too few cards to loop smoothly
+  const originals = [...track.children];
+  const ensureClones = () => {
+    if (fits()) return;
+    while (track.children.length < visibleCount() + 3) {
+      originals.forEach(card => {
+        const c = card.cloneNode(true);
+        c.classList.remove('reveal');
+        c.classList.add('visible');
+        c.style.transitionDelay = '';
+        c.querySelectorAll('.tag').forEach(t => t.style.transitionDelay = '');
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
+        addGlow(c);
+        track.appendChild(c);
+      });
+    }
   };
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+
+  // Keep a card of room on both sides by moving cards end-to-end
+  const normalize = () => {
+    if (fits()) return;
+    const s = step();
+    const max = track.scrollWidth - track.clientWidth;
+    while (track.scrollLeft < s * 0.5) {
+      track.prepend(track.lastElementChild);
+      jump(track.scrollLeft + s);
+    }
+    while (track.scrollLeft > max - s * 0.5) {
+      track.appendChild(track.firstElementChild);
+      jump(track.scrollLeft - s);
+    }
+  };
+
+  const go = dir => { normalize(); track.scrollBy({ left: dir * step(), behavior }); };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+
+  // After any scroll (buttons, swipe, keys) settles, re-balance the ends
+  let settle;
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(normalize, 120);
+  }, { passive: true });
+
+  // Autoplay: pauses on hover/touch/focus and when off-screen
+  let timer;
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    if (reduceMotion || fits()) return;
+    timer = setInterval(() => go(1), 3500);
+  };
+  wrap.addEventListener('mouseenter', stop);
+  wrap.addEventListener('mouseleave', start);
+  track.addEventListener('focusin', stop);
+  track.addEventListener('touchstart', stop, { passive: true });
+  track.addEventListener('touchend', () => setTimeout(start, 4000), { passive: true });
+  new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(wrap);
+
+  const setup = () => {
+    wrap.classList.toggle('no-scroll', fits());
+    ensureClones();
+    normalize();
+  };
+  window.addEventListener('resize', setup);
+  setup();
 });
