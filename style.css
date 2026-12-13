@@ -771,3 +771,46 @@ html.light #site-nav a.active {
     linear-gradient(#f5f3ff, #f5f3ff) padding-box,
     linear-gradient(90deg, rgba(2,132,199,0.5), rgba(124,58,237,0.5), rgba(219,39,119,0.5)) border-box;
 }
+
+/* ===== About: orbit illustration + icon rows ===== */
+#about { position: relative; }
+.about-orbit { position: absolute; top: 0; right: 0; width: 200px; height: 200px;
+  z-index: -1; pointer-events: none; opacity: 0.8; }
+.about-orbit span { position: absolute; inset: 0; border-radius: 50%;
+  border: 1px dashed rgba(167,139,250,0.4); animation: wxSpin 18s linear infinite; }
+.about-orbit span:nth-child(2) { inset: 30px; border-color: rgba(56,189,248,0.4);
+  animation-duration: 12s; animation-direction: reverse; }
+.about-orbit span:nth-child(3) { inset: 60px; border-style: solid; border-color: rgba(244,114,182,0.3);
+  animation-duration: 9s; }
+.about-orbit span::before { content: ''; position: absolute; top: -5px; left: calc(50% - 5px);
+  width: 10px; height: 10px; border-radius: 50%; background: var(--c2); box-shadow: 0 0 12px var(--c2); }
+.about-orbit span:nth-child(2)::before { background: var(--c1); box-shadow: 0 0 12px var(--c1); }
+.about-orbit span:nth-child(3)::before { background: var(--c3); box-shadow: 0 0 12px var(--c3); }
+.about-orbit i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 2.2rem; color: var(--c1); filter: drop-shadow(0 0 12px var(--c1)); }
+
+.about-text { display: flex; flex-direction: column; gap: 1.4rem; padding: 1.75rem;
+  border-radius: 20px; background: rgba(30,41,59,0.45); border: 1px solid rgba(148,163,184,0.15);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.about-text p { margin: 0; }
+.about-row { display: grid; grid-template-columns: 52px 1fr; gap: 1.1rem; align-items: start; }
+.about-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, var(--g1), var(--g2));
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: transform 0.3s; }
+.about-row:hover .about-icon { transform: rotate(-8deg) scale(1.08); }
+.about-label { display: inline-block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--c1); }
+
+html.light .about-text { background: rgba(255,255,255,0.78); border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+
+@media (max-width: 768px) {
+  .about-orbit { width: 120px; height: 120px; opacity: 0.5; }
+  .about-orbit span:nth-child(2) { inset: 18px; }
+  .about-orbit span:nth-child(3) { inset: 36px; }
+  .about-orbit i { font-size: 1.4rem; }
+  .about-text { padding: 1.25rem; }
+  .about-row { grid-template-columns: 42px 1fr; gap: 0.85rem; }
+  .about-icon { width: 42px; height: 42px; font-size: 1.05rem; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .about-orbit span { animation: none; } }
