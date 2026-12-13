@@ -949,5 +949,22 @@ html.light .rail-right .sc-mark.active { color: #fff; }
   .rail-right.scroller.expanded .sc-track { width: 6px; }
   .rail-right.scroller.expanded .sc-mark { scale: 1.25; }
   .rail-right.scroller.expanded .sc-mark.active { scale: 1.45; }
-  .rail-right.scroller.expanded .sc-mark::before { opacity: 1 !important; transform: none !important; }
+}
+
+/* ===== Scroller labels: gradient box + arrow ===== */
+@media (min-width: 1400px) {
+  .rail-right.scroller .sc-mark::before {
+    background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+    color: #fff; border: none; border-radius: 8px;
+    padding: 0.28rem 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 0 6px 18px rgba(167,139,250,0.45);
+  }
+  /* Small arrow pointing at the marker */
+  .rail-right.scroller .sc-mark::after {
+    content: ''; position: absolute; right: calc(100% + 4px); top: 50%; translate: 0 -50%;
+    border: 6px solid transparent; border-left-color: var(--c3);
+    opacity: 0; transition: opacity 0.2s; pointer-events: none;
+  }
+  .rail-right.scroller .sc-mark:hover::after,
+  .rail-right.scroller .sc-mark.active::after { opacity: 1; }
 }
