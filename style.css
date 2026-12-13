@@ -814,3 +814,24 @@ html.light .about-text { background: rgba(255,255,255,0.78); border-color: #e2e8
   .about-icon { width: 42px; height: 42px; font-size: 1.05rem; border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .about-orbit span { animation: none; } }
+
+/* ===== Bigger globe + zoom controls ===== */
+.globe-wrap { position: relative;
+  width: min(1200px, calc(100vw - 2rem));
+  margin: 0 0 0.25rem calc((100% - min(1200px, calc(100vw - 2rem))) / 2); }
+.globe-wrap .globe { height: 600px; margin: 0; }
+.globe-controls { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); z-index: 5;
+  display: flex; flex-direction: column; gap: 0.5rem; }
+.globe-controls button { width: 42px; height: 42px; border-radius: 12px; cursor: pointer; font-size: 1rem;
+  border: 1px solid #334155; background: rgba(15,23,42,0.8); color: #e2e8f0;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s, transform 0.2s; }
+.globe-controls button:hover { background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+  color: #0f172a; border-color: transparent; transform: scale(1.08); }
+html.light .globe-controls button { background: rgba(255,255,255,0.9); border-color: #cbd5e1; color: #0f172a; }
+html.light .globe-controls button:hover { color: #fff; }
+@media (max-width: 768px) {
+  .globe-wrap .globe { height: 420px; }
+  .globe-controls { right: 0.5rem; }
+  .globe-controls button { width: 38px; height: 38px; }
+}

@@ -403,7 +403,46 @@ function initGlobe() {
   c.autoRotate = !reduceMotion;
   c.autoRotateSpeed = 0.5;
   c.enableZoom = false;
-  window.addEventListener('resize', () => g.width(globeEl.clientWidth));
+  // Bigger globe area + zoom controls
+  const wrap = document.createElement('div');
+  wrap.className = 'globe-wrap';
+  globeEl.parentNode.insertBefore(wrap, globeEl);
+  wrap.appendChild(globeEl);
+  g.width(globeEl.clientWidth).height(globeEl.clientHeight);
+
+  const home = { lat: 19, lng: 81, altitude: 1.9 };
+  const ctrls = document.createElement('div');
+  ctrls.className = 'globe-controls';
+  ctrls.innerHTML = `
+    <button data-act="in" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+    <button data-act="out" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+    <button data-act="home" aria-label="Reset view"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <button data-act="spin" aria-label="Pause rotation"><i class="fa-solid fa-pause"></i></button>`;
+  wrap.appendChild(ctrls);
+
+  const spinBtn = ctrls.querySelector('[data-act="spin"]');
+  const setSpin = on => {
+    c.autoRotate = on;
+    spinBtn.innerHTML = on ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+    spinBtn.setAttribute('aria-label', on ? 'Pause rotation' : 'Resume rotation');
+  };
+  if (reduceMotion) setSpin(false);
+
+  ctrls.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const pov = g.pointOfView();
+    if (b.dataset.act === 'in') {
+      const target = c.autoRotate ? home : pov;       // while spinning, zoom toward India
+      setSpin(false);
+      g.pointOfView({ lat: target.lat, lng: target.lng, altitude: Math.max(0.35, pov.altitude * 0.6) }, 800);
+    }
+    if (b.dataset.act === 'out')  g.pointOfView({ altitude: Math.min(4, pov.altitude / 0.6) }, 800);
+    if (b.dataset.act === 'home') { g.pointOfView(home, 1000); setSpin(!reduceMotion); }
+    if (b.dataset.act === 'spin') setSpin(!c.autoRotate);
+  });
+
+  window.addEventListener('resize', () => g.width(globeEl.clientWidth).height(globeEl.clientHeight));
 }
 
 // ---------- Batch B2: light/dark theme toggle ----------
