@@ -609,3 +609,27 @@ html.light .tag { background: #fff; }
 html.light .proj-info .summary { color: #334155; }
 html.light .proj-info h4, html.light .proj-actions .ext { color: #64748b; }
 html.light .status { background: rgba(5,150,105,0.1); }
+
+/* Light theme: make wind trails stand out */
+html.light .bg-anim .wind { opacity: 0.9; }
+
+/* Light theme: keep wind strong at the sides, soft behind the text column */
+html.light .bg-anim .wind {
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg,
+    #000 0, #000 calc(50% - 560px),
+    rgba(0,0,0,0.25) calc(50% - 440px), rgba(0,0,0,0.25) calc(50% + 440px),
+    #000 calc(50% + 560px), #000 100%);
+          mask-image: linear-gradient(90deg,
+    #000 0, #000 calc(50% - 560px),
+    rgba(0,0,0,0.25) calc(50% - 440px), rgba(0,0,0,0.25) calc(50% + 440px),
+    #000 calc(50% + 560px), #000 100%);
+}
+
+/* Light theme: slightly deeper background so wind and cards stand out */
+html.light body {
+  background: linear-gradient(160deg, #dde5f0 0%, #dcdff3 45%, #e8e0f3 100%) fixed;
+}
+html.light .card, html.light .stat { background: rgba(255,255,255,0.86); }
+html.light .nav { background: rgba(255,255,255,0.88); }
+html.light .bg-anim .blob { opacity: 0.4; }

@@ -256,11 +256,12 @@ if (!reduceMotion) {
   const frame = () => {
     t++;
     ctx.globalCompositeOperation = 'destination-out';   // fade old trails
-    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillStyle = isLight() ? 'rgba(0,0,0,0.045)' : 'rgba(0,0,0,0.06)';
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
-    ctx.lineWidth = 1.2;
-    const alphaMax = isLight() ? 0.4 : 0.55;
+    const light = isLight();
+    ctx.lineWidth = light ? 1.5 : 1.2;
+    const alphaMax = light ? 0.65 : 0.55;
     for (const p of parts) {
       const a = field(p.x, p.y);
       const nx = p.x + Math.cos(a) * 1.6 + 0.6;          // +0.6 = gentle west-to-east drift
