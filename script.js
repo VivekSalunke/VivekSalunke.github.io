@@ -216,3 +216,113 @@ document.querySelectorAll('#skills .skills, #projects .grid, #certs .grid').forE
   window.addEventListener('resize', setup);
   setup();
 });
+
+// ---------- Batch A: wind-flow background ----------
+if (!reduceMotion) {
+  const cv = document.createElement('canvas');
+  cv.className = 'wind';
+  bg.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const colors = ['56,189,248', '167,139,250', '244,114,182', '52,211,153'];
+  const N = window.innerWidth < 768 ? 220 : 550;
+  let W, H, t = 0, raf;
+  const parts = [];
+
+  const spawn = p => {
+    p.x = Math.random() * W; p.y = Math.random() * H;
+    p.age = 0; p.life = 80 + Math.random() * 120;
+    p.c = colors[Math.floor(Math.random() * colors.length)];
+    return p;
+  };
+  const resize = () => {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < N; i++) parts.push(spawn({}));
+
+  // Smooth swirling "wind" direction at each point, slowly changing over time
+  const field = (x, y) =>
+    Math.sin(x * 0.0022 + t * 0.004) * 1.3 +
+    Math.cos(y * 0.0028 - t * 0.003) * 1.3 +
+    Math.sin((x + y) * 0.0012) * 0.6;
+
+  const frame = () => {
+    t++;
+    ctx.globalCompositeOperation = 'destination-out';   // fade old trails
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.lineWidth = 1.2;
+    for (const p of parts) {
+      const a = field(p.x, p.y);
+      const nx = p.x + Math.cos(a) * 1.6 + 0.6;          // +0.6 = gentle west-to-east drift
+      const ny = p.y + Math.sin(a) * 1.6;
+      const fade = Math.sin(Math.PI * p.age / p.life);
+      ctx.strokeStyle = `rgba(${p.c},${0.55 * fade})`;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+      p.x = nx; p.y = ny; p.age++;
+      if (p.age > p.life || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p);
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(raf);
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  });
+  raf = requestAnimationFrame(frame);
+}
+
+// ---------- Batch A: count-up stats ----------
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const cio = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target;
+    const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!m || +m[1] >= 1000) return;          // skip words (IIT, ISRO) and years
+    const end = +m[1], suffix = m[2], dur = 1400, t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suffix;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    tick(t0);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.stat .num').forEach(n => cio.observe(n));
+}
+
+// ---------- Batch A: timeline line draws as you scroll ----------
+const tl = document.querySelector('.timeline');
+if (tl) {
+  const tlItems = tl.querySelectorAll('.tl-item');
+  const updateTl = () => {
+    const r = tl.getBoundingClientRect();
+    const mid = window.innerHeight * 0.6;
+    tl.style.setProperty('--tl', Math.min(1, Math.max(0, (mid - r.top) / r.height)));
+    tlItems.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top < mid));
+  };
+  window.addEventListener('scroll', updateTl, { passive: true });
+  window.addEventListener('resize', updateTl);
+  updateTl();
+}
+
+// ---------- Batch A: tech logos on skill tags ----------
+const logos = {
+  'Python': 'python-plain', 'Kotlin': 'kotlin-plain', 'TypeScript': 'typescript-plain',
+  'MATLAB': 'matlab-plain', 'Bash': 'bash-plain', 'Pandas': 'pandas-plain',
+  'NumPy': 'numpy-plain', 'Matplotlib': 'matplotlib-plain', 'QGIS': 'qgis-plain',
+  'Scikit-learn': 'scikitlearn-plain', 'Jetpack Compose': 'jetpackcompose-plain',
+  'Next.js': 'nextjs-plain', 'React': 'react-original', 'Tailwind CSS': 'tailwindcss-original',
+  'Vercel': 'vercel-original', 'GitHub Actions': 'githubactions-plain',
+  'Supabase': 'supabase-plain', 'PostgreSQL': 'postgresql-plain', 'Firebase': 'firebase-plain',
+  'Ktor': 'ktor-plain', 'Google Cloud': 'googlecloud-plain', 'Kubernetes / GKE': 'kubernetes-plain',
+  'Docker': 'docker-plain', 'Terraform': 'terraform-plain'
+};
+document.querySelectorAll('#skills .tag').forEach(tag => {
+  const cls = logos[tag.textContent.trim()];
+  if (cls && !tag.querySelector('i')) tag.insertAdjacentHTML('afterbegin', `<i class="devicon-${cls}" aria-hidden="true"></i>`);
+});
