@@ -353,3 +353,41 @@ h2.visible i { animation: pop 0.6s ease; }
   .carousel-btn.prev { left: -8px; }
   .carousel-btn.next { right: -8px; }
 }
+
+/* ===== Step 15: compact cert cards + details page ===== */
+#certs .carousel-track > * { flex-basis: calc((100% - 3.75rem) / 4); }
+@media (max-width: 1000px) { #certs .carousel-track > * { flex-basis: calc((100% - 2.5rem) / 3); } }
+@media (max-width: 768px)  { #certs .carousel-track > * { flex-basis: 62%; } }
+#certs .grid .card { padding: 1.1rem; }
+#certs .grid .card h3 { font-size: 1rem; }
+
+.cert-mini, .badge-card { display: flex; flex-direction: column; gap: 0.4rem; color: inherit; text-decoration: none; }
+.cert-mini:hover, .badge-card:hover { text-decoration: none; }
+.cert-mini h3, .badge-card h3 { margin: 0; line-height: 1.35; }
+.cert-mini .meta, .badge-card .meta { margin: 0; }
+.cert-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.more { margin-top: auto; padding-top: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--c1); }
+.cert-mini:hover .more, .badge-card:hover .more { color: var(--c3); }
+.details-link { margin-left: 1.25rem; font-weight: 600; }
+
+/* Details page */
+.page-hero { padding: 4rem 0 1rem; }
+.back { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-weight: 600; }
+.page-hero h1 { font-size: clamp(2rem, 5vw, 3rem);
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-hero > p { color: #cbd5e1; margin-top: 0.75rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.filter { padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid #334155;
+  background: rgba(30,41,59,0.6); color: #cbd5e1; cursor: pointer; font: inherit; font-size: 0.9rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s; }
+.filter:hover { border-color: var(--c2); color: #f8fafc; }
+.filter.active { background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  color: #0f172a; border-color: transparent; font-weight: 600; }
+#badges { padding-top: 1.5rem; }
+.badge-group { margin-bottom: 3rem; scroll-margin-top: 80px; }
+.badge-group h2 .count { font-size: 0.85rem; font-weight: 600; padding: 0.15rem 0.6rem; margin-left: 0.6rem;
+  border-radius: 999px; background: rgba(167,139,250,0.15); color: var(--c2); vertical-align: middle; }
+.badge-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.badge-card { padding: 1.1rem; }
+.badge-card h3 { font-size: 0.98rem; }

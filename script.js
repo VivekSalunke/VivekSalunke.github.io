@@ -102,7 +102,7 @@ document.querySelectorAll('.card').forEach(card =>
   }));
 
 // ---------- On scroll: progress, back-to-top, active menu link ----------
-const links = document.querySelectorAll('#site-nav a');
+const links = document.querySelectorAll('#site-nav a[href^="#"]');
 const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const onScroll = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;

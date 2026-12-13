@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications & Badges | Vivek Salunke</title>
+  <meta name="description" content="61 Google Skills badges earned by Vivek Salunke across AI agents, data, cloud infrastructure and security.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">Vivek Salunke</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav id="site-nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="certifications.html" class="active">Certifications</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <a href="index.html#certs" class="back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to portfolio</a>
+      <h1>Certifications & Badges</h1>
+      <p>Hands-on Google Cloud skill badges, courses and challenge labs. Every badge links to its public verification page.</p>
+      <div class="stats">
+        <div class="stat"><span class="num">61</span><span class="label">Google Skills badges</span></div>
+        <div class="stat"><span class="num">💎</span><span class="label">Diamond League</span></div>
+        <div class="stat"><span class="num">30K+</span><span class="label">Skill points</span></div>
+        <div class="stat"><span class="num">2021</span><span class="label">Member since</span></div>
+      </div>
+      <div class="filters" id="filters" aria-label="Filter badges by category"></div>
+    </section>
+
+    <section id="badges">
+      <div id="badge-groups"></div>
+    </section>
+
+    <section id="other">
+      <h2><i class="fa-solid fa-award" aria-hidden="true"></i>Other Credentials</h2>
+      <div class="badge-grid">
+        <div class="card badge-card">
+          <h3>Summer Training on Remote Sensing & GIS</h3>
+          <p class="meta">ISA ISRO</p>
+        </div>
+        <a class="card badge-card" href="https://www.credly.com/users/vivek-salunke.eb1cd191" target="_blank" rel="noopener">
+          <h3>Credly</h3>
+          <p class="meta">Verified digital badges</p>
+          <span class="more">View badges <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+        <a class="card badge-card" href="https://g.dev/viveksalunkedev" target="_blank" rel="noopener">
+          <h3>Google Developer Profile</h3>
+          <p class="meta">Google Developer Program</p>
+          <span class="more">View profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+        <a class="card badge-card" href="https://www.skills.google/public_profiles/22f59617-8ecf-4fbc-a27c-75aa7e4b7b36" target="_blank" rel="noopener">
+          <h3>Google Skills Public Profile</h3>
+          <p class="meta">All badges in one place</p>
+          <span class="more">Open profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Vivek Salunke</footer>
+
+  <script>
+    const BASE = 'https://www.skills.google/public_profiles/22f59617-8ecf-4fbc-a27c-75aa7e4b7b36/badges/';
+    const groups = [
+      { id: 'ai',       title: 'AI Agents & Generative AI', icon: 'fa-robot',          color: 'var(--c2)' },
+      { id: 'data',     title: 'Data & Earth Observation',  icon: 'fa-earth-asia',     color: 'var(--c4)' },
+      { id: 'infra',    title: 'Cloud Infrastructure',      icon: 'fa-server',         color: 'var(--c1)' },
+      { id: 'security', title: 'Security',                  icon: 'fa-shield-halved',  color: 'var(--c3)' },
+      { id: 'legal',    title: 'Gemini for Legal Work',     icon: 'fa-scale-balanced', color: 'var(--c5)' },
+      { id: 'prep',     title: 'Certification Exam Prep',   icon: 'fa-graduation-cap', color: 'var(--c1)' },
+      { id: 'arcade',   title: 'Arcade & Challenges',       icon: 'fa-gamepad',        color: 'var(--c3)' },
+    ];
+    // [category, name, badge id, date earned]
+    const badges = [
+      ['ai', 'Human-Centered AI', 29723665, 'Nov 18, 2026'],
+      ['ai', 'Gen AI Agents: Transform Your Organization', 29723635, 'Nov 18, 2026'],
+      ['ai', 'Deploy Your First Agent', 29723093, 'Nov 18, 2026'],
+      ['ai', 'Build and Deploy Agents in Production', 29722930, 'Nov 18, 2026'],
+      ['ai', 'Manage Agent Memory and State', 29722824, 'Nov 18, 2026'],
+      ['ai', 'Optimize Agent Behavior', 29722690, 'Nov 18, 2026'],
+      ['ai', 'Build Your First Agent with Agent Development Kit (ADK)', 29722529, 'Nov 18, 2026'],
+      ['ai', 'AI Boost Bites: Intro to Gemini Enterprise', 29693162, 'Nov 17, 2026'],
+      ['ai', 'Enterprise Agents and Use Cases', 29693054, 'Nov 17, 2026'],
+      ['ai', 'Agent Fundamentals', 29692994, 'Nov 17, 2026'],
+      ['ai', 'Use Agent Skills with Multi-Agent Systems', 29689993, 'Nov 17, 2026'],
+      ['ai', 'Build Agent Skills with Google', 29688890, 'Nov 17, 2026'],
+      ['ai', 'Build Collaborative Multi-Agent Systems with ADK & MCP', 29674044, 'Nov 16, 2026'],
+      ['ai', 'Orchestrate Multi-agent Workflows with Gemini', 29032716, 'Oct 22, 2026'],
+      ['ai', 'Deploy Multi-Agent Architectures', 29032556, 'Oct 22, 2026'],
+      ['ai', 'Engineer AI Agents with Agent Development Kit (ADK)', 29028991, 'Oct 22, 2026'],
+      ['ai', 'Create Your First Gemini Application', 29028536, 'Oct 22, 2026'],
+      ['ai', 'Responsible AI: Applying AI Principles with Google Cloud', 24384368, 'May 24, 2026'],
+      ['ai', 'Introduction to Responsible AI', 24222708, 'May 17, 2026'],
+      ['ai', 'Introduction to Large Language Models', 24222651, 'May 17, 2026'],
+      ['ai', 'Introduction to Generative AI', 16848714, 'Jul 6, 2025'],
+
+      ['data', 'Serverless Data Processing with Dataflow: Develop Pipelines', 30185051, 'Dec 7, 2026'],
+      ['data', 'Serverless Data Processing with Dataflow: Foundations', 30184961, 'Dec 7, 2026'],
+      ['data', 'Planetary Scale Earth Observation with Google Earth Engine', 30089625, 'Dec 3, 2026'],
+      ['data', 'Analyze Images with the Cloud Vision API', 29305100, 'Nov 1, 2026'],
+      ['data', 'Implement Event-Driven Messaging and Automation Workflows', 28793253, 'Oct 11, 2026'],
+      ['data', 'Perform Predictive Data Analysis in BigQuery', 27893261, 'Sep 12, 2026'],
+      ['data', 'Derive Insights from BigQuery Data', 27832394, 'Sep 10, 2026'],
+
+      ['infra', 'Manage Kubernetes in Google Cloud', 29936259, 'Nov 25, 2026'],
+      ['infra', 'Build Global and Regional Load Balancing Solutions', 29281190, 'Oct 31, 2026'],
+      ['infra', 'Deploy Kubernetes Applications on Google Cloud', 29039353, 'Oct 22, 2026'],
+      ['infra', 'Develop Your Google Cloud Network', 28936885, 'Oct 18, 2026'],
+      ['infra', 'Implementing Cloud Load Balancing for Compute Engine', 27826967, 'Sep 10, 2026'],
+      ['infra', 'Build a Secure Google Cloud Network', 27826921, 'Sep 10, 2026'],
+
+      ['security', 'Google Security Operations – Deep Dive', 30075413, 'Dec 2, 2026'],
+      ['security', 'Introduction to Google Security Operations: Unified SecOps', 30075261, 'Dec 2, 2026'],
+      ['security', 'Introduction to Google Security Operations (SOAR)', 30075123, 'Dec 2, 2026'],
+      ['security', 'Introduction to Google Security Operations (SIEM)', 30074518, 'Dec 2, 2026'],
+      ['security', 'Strategies for Cloud Security Risk Management', 29936932, 'Nov 26, 2026'],
+      ['security', 'Introduction to Security Principles in Cloud Computing', 29887139, 'Nov 24, 2026'],
+      ['security', 'Model Armor: Securing AI Deployments', 29722326, 'Nov 18, 2026'],
+      ['security', 'Google Cloud Agent Governance and Security', 29722012, 'Nov 18, 2026'],
+      ['security', 'Secure Enterprise AI Agents', 29721910, 'Nov 18, 2026'],
+
+      ['legal', 'Draft NDA Documents with Gemini', 30145594, 'Dec 5, 2026'],
+      ['legal', 'Use Gemini to Redact Legal Documents', 30145590, 'Dec 5, 2026'],
+      ['legal', 'Contract Review and Playbook Creation with Gemini', 30145585, 'Dec 5, 2026'],
+      ['legal', 'Use Gemini for Legal Data and DSAR Responses', 30145576, 'Dec 5, 2026'],
+      ['legal', 'Use Gemini for Legal Regulatory Horizon Scanning', 30145572, 'Dec 5, 2026'],
+
+      ['prep', 'Build a Certification Study Guide: PCSE Exam Prep', 30072824, 'Dec 2, 2026'],
+      ['prep', 'Build a Certification Study Guide: PCNE Exam Prep', 30072660, 'Dec 2, 2026'],
+      ['prep', 'Build a Certification Study Guide: PDE Exam Prep', 30015216, 'Nov 29, 2026'],
+
+      ['arcade', 'Arcade Base Camp December 2026', 30282060, 'Dec 12, 2026'],
+      ['arcade', "'Tis the Season", 30281669, 'Dec 12, 2026'],
+      ['arcade', 'Arcade Simulator: Cloud Network Engineer', 30163016, 'Dec 7, 2026'],
+      ['arcade', 'Arcade Voyage: Python Apps & Data Analytics', 29630437, 'Nov 14, 2026'],
+      ['arcade', 'Diwali in the Cloud', 29528761, 'Nov 10, 2026'],
+      ['arcade', 'Arcade Simulator: Cloud Infrastructure Engineer', 29490141, 'Nov 8, 2026'],
+      ['arcade', 'Arcade Trail: Containers & Load Balancing', 29281147, 'Oct 31, 2026'],
+      ['arcade', 'Arcade Base Camp October 2026', 28936875, 'Oct 18, 2026'],
+      ['arcade', 'Pitch Perfect', 27893234, 'Sep 12, 2026'],
+      ['arcade', 'Arcade Simulator: DevOps Engineer', 27826032, 'Sep 10, 2026'],
+    ];
+
+    // Render badge groups
+    document.getElementById('badge-groups').innerHTML = groups.map(g => {
+      const items = badges.filter(b => b[0] === g.id);
+      return `<div class="badge-group" id="${g.id}" data-cat="${g.id}">
+        <h2><i class="fa-solid ${g.icon}" style="color:${g.color}" aria-hidden="true"></i>${g.title}<span class="count">${items.length}</span></h2>
+        <div class="badge-grid">${items.map(b => `
+          <a class="card badge-card" href="${BASE}${b[2]}" target="_blank" rel="noopener">
+            <h3>${b[1]}</h3>
+            <p class="meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Earned ${b[3]}</p>
+            <span class="more">Verify badge <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+          </a>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+
+    // Filter buttons
+    const filters = document.getElementById('filters');
+    filters.innerHTML = `<button class="filter active" data-filter="all">All (${badges.length})</button>` +
+      groups.map(g => `<button class="filter" data-filter="${g.id}">${g.title}</button>`).join('');
+    filters.addEventListener('click', e => {
+      const btn = e.target.closest('.filter');
+      if (!btn) return;
+      filters.querySelectorAll('.filter').forEach(f => f.classList.toggle('active', f === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.badge-group').forEach(g =>
+        g.style.display = (f === 'all' || g.dataset.cat === f) ? '' : 'none');
+    });
+  </script>
+</body>
+</html>
