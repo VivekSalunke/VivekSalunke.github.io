@@ -224,7 +224,9 @@ if (!reduceMotion) {
   bg.appendChild(cv);
   const ctx = cv.getContext('2d');
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  const colors = ['56,189,248', '167,139,250', '244,114,182', '52,211,153'];
+  const colorsDark = ['56,189,248', '167,139,250', '244,114,182', '52,211,153'];
+  const colorsLight = ['2,132,199', '124,58,237', '219,39,119', '5,150,105'];
+  const isLight = () => document.documentElement.classList.contains('light');
   const N = window.innerWidth < 768 ? 220 : 550;
   let W, H, t = 0, raf;
   const parts = [];
@@ -232,7 +234,8 @@ if (!reduceMotion) {
   const spawn = p => {
     p.x = Math.random() * W; p.y = Math.random() * H;
     p.age = 0; p.life = 80 + Math.random() * 120;
-    p.c = colors[Math.floor(Math.random() * colors.length)];
+    const pal = isLight() ? colorsLight : colorsDark;
+    p.c = pal[Math.floor(Math.random() * pal.length)];
     return p;
   };
   const resize = () => {
@@ -257,12 +260,13 @@ if (!reduceMotion) {
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     ctx.lineWidth = 1.2;
+    const alphaMax = isLight() ? 0.4 : 0.55;
     for (const p of parts) {
       const a = field(p.x, p.y);
       const nx = p.x + Math.cos(a) * 1.6 + 0.6;          // +0.6 = gentle west-to-east drift
       const ny = p.y + Math.sin(a) * 1.6;
       const fade = Math.sin(Math.PI * p.age / p.life);
-      ctx.strokeStyle = `rgba(${p.c},${0.55 * fade})`;
+      ctx.strokeStyle = `rgba(${p.c},${alphaMax * fade})`;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
       p.x = nx; p.y = ny; p.age++;
       if (p.age > p.life || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p);
