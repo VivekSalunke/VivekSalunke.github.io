@@ -1097,3 +1097,33 @@ html.light {
 }
 html.light .bg-anim .blob { opacity: 0.55; }
 html.light .tag { background: rgba(255,255,255,0.45); }
+
+/* ===== Varied scroll animations ===== */
+html[lang] .reveal {
+  transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1),
+              filter 0.8s ease, border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+/* Starting (hidden) states */
+html[lang] .reveal[data-anim="up"]    { transform: translateY(40px); }
+html[lang] .reveal[data-anim="left"]  { transform: translateX(-60px); }
+html[lang] .reveal[data-anim="right"] { transform: translateX(60px); }
+html[lang] .reveal[data-anim="zoom"]  { transform: scale(0.85); }
+html[lang] .reveal[data-anim="flip"]  { transform: perspective(800px) rotateX(35deg) translateY(30px); transform-origin: 50% 0; }
+html[lang] .reveal[data-anim="tilt"]  { transform: rotate(-5deg) scale(0.9) translateY(30px); }
+html[lang] .reveal[data-anim="drop"]  { transform: translateY(-30px); }
+html[lang] .reveal[data-anim="blur"]  { transform: scale(1.03); filter: blur(12px); }
+html[lang] .reveal[data-anim="pop"]   { transform: scale(0.6);
+  transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+
+/* Final (visible) state */
+html[lang] .reveal.visible { opacity: 1; transform: none; filter: none; }
+
+/* After the entrance: quick transitions for hover */
+html[lang] .reveal.revealed {
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s, opacity 0.3s;
+}
+
+/* Keep hover lifts working on animated elements */
+html[lang] .card.visible:hover { transform: translateY(-4px); }
+html[lang] .stat.visible:hover { transform: translateY(-4px); }
+html[lang] .socials a.visible:hover { transform: translateY(-2px); }

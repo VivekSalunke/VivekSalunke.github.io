@@ -536,3 +536,48 @@ if (logoEl && !logoEl.querySelector('.logo-mark')) {
   logoEl.innerHTML = '<span class="logo-mark" aria-hidden="true">VS</span>' +
                      '<span class="logo-text">Vivek <b>Salunke</b></span>';
 }
+
+// ---------- Varied scroll animations ----------
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const plan = [
+    ['section h2', 'left'],
+    ['.sub', 'right'],
+    ['.about-text', 'blur'],
+    ['.stat', 'pop'],
+    ['.tl-content', 'left'],
+    ['#skills .card', 'flip'],
+    ['#research .stack > .card', 'alt'],
+    ['#projects .card', 'zoom'],
+    ['.gh-card', 'up'],
+    ['.creator', 'right'],
+    ['#certs .card', 'tilt'],
+    ['section > .tags', 'up'],
+    ['.socials a, .socials .soon', 'drop'],
+    ['.emails a', 'left'],
+    ['.badge-card', 'pop'],
+    ['.proj-detail', 'up'],
+    ['.page-hero h1', 'blur']
+  ];
+  const animated = [];
+  plan.forEach(([sel, anim]) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.dataset.anim = anim === 'alt' ? (i % 2 ? 'right' : 'left') : anim;
+    el.classList.add('reveal');
+    animated.push(el);
+  }));
+
+  // Stagger small groups so items arrive one after another
+  document.querySelectorAll('.stats, .socials, .emails').forEach(g =>
+    [...g.children].forEach((c, i) => c.style.transitionDelay = i * 80 + 'ms'));
+
+  const io2 = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io2.unobserve(e.target);
+    e.target.classList.add('visible');
+    // After the entrance, switch to quick transitions so hover effects feel snappy
+    setTimeout(() => {
+      e.target.style.transitionDelay = '';
+      e.target.classList.add('revealed');
+    }, 1500);
+  }), { threshold: 0.12 });
+  animated.forEach(el => io2.observe(el));
+}
