@@ -1127,3 +1127,7 @@ html[lang] .reveal.revealed {
 html[lang] .card.visible:hover { transform: translateY(-4px); }
 html[lang] .stat.visible:hover { transform: translateY(-4px); }
 html[lang] .socials a.visible:hover { transform: translateY(-2px); }
+
+/* Featured professional certificate */
+.featured-cert { margin-bottom: 1.25rem; }
+.featured-cert h3 i { color: var(--c3); margin-right: .35rem; }
