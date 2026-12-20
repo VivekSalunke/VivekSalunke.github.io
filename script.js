@@ -581,3 +581,17 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   }), { threshold: 0.12 });
   animated.forEach(el => io2.observe(el));
 }
+
+/* A11y: make carousel clones (aria-hidden) non-focusable */
+(function () {
+  function fixHidden() {
+    document.querySelectorAll('[aria-hidden="true"]').forEach(function (el) {
+      if (el.matches('a, button') || el.querySelector('a, button, input, [tabindex]')) {
+        el.setAttribute('inert', '');
+        el.setAttribute('tabindex', '-1');
+      }
+    });
+  }
+  fixHidden();
+  window.addEventListener('load', fixHidden);
+})();
