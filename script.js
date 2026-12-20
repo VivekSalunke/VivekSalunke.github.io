@@ -595,3 +595,21 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   fixHidden();
   window.addEventListener('load', fixHidden);
 })();
+
+/* Perf: load Devicon (774 KiB icon font) only when Skills section approaches */
+(function () {
+  var url = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css';
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = url;
+    document.head.appendChild(l);
+  }
+  var target = document.querySelector('.devicon, [class*="devicon-"]') || document.getElementById('skills');
+  if (!target || !('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
+  }, { rootMargin: '800px 0px' });
+  io.observe(target);
+})();
