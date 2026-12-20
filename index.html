@@ -14,10 +14,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"></noscript>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -39,7 +40,7 @@
 
   <main>
     <section class="hero">
-      <img src="profile.jpg" alt="Vivek Salunke" class="avatar">
+      <img src="profile.jpg" alt="Vivek Salunke" class="avatar" width="400" height="400" fetchpriority="high">
       <h1>Hi, I'm Vivek Salunke</h1>
       <p class="roles"><span id="typed">Atmospheric Scientist</span><span class="caret" aria-hidden="true">|</span></p>
       <p>I turn atmospheric data into insight and ideas into working software, from climate datasets and ML models to Android apps, full-stack web platforms and AI agents.</p>
@@ -207,7 +208,7 @@
           <a href="projects.html#avsurge" class="proj-cover" style="--g1:#0ea5e9;--g2:#7c3aed" aria-label="AVSurge details">
             <span class="proj-type">Web app</span>
             <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
-            <img src="images/projects/avsurge.jpg" alt="AVSurge screenshot" loading="lazy" onerror="this.remove()">
+            <img src="images/projects/avsurge.jpg" alt="AVSurge screenshot" loading="lazy" onerror="this.remove()" width="1200" height="726">
           </a>
           <h3>AVSurge</h3>
           <p class="short">Technology discovery and comparison platform for phones, tablets, laptops and PCs.</p>
@@ -218,7 +219,7 @@
           <a href="projects.html#vacancydisha" class="proj-cover" style="--g1:#f59e0b;--g2:#db2777" aria-label="VacancyDisha details">
             <span class="proj-type">Web app</span>
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-            <img src="images/projects/vacancydisha.jpg" alt="VacancyDisha screenshot" loading="lazy" onerror="this.remove()">
+            <img src="images/projects/vacancydisha.jpg" alt="VacancyDisha screenshot" loading="lazy" onerror="this.remove()" width="1200" height="708">
           </a>
           <h3>VacancyDisha</h3>
           <p class="short">India-first portal for government job openings, with AI-assisted listing extraction.</p>

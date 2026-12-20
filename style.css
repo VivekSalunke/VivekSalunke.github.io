@@ -1131,3 +1131,9 @@ html[lang] .socials a.visible:hover { transform: translateY(-2px); }
 /* Featured professional certificate */
 .featured-cert { margin-bottom: 1.25rem; }
 .featured-cert h3 i { color: var(--c3); margin-right: .35rem; }
+
+/* Keep image aspect ratio when width/height attributes are set */
+:where(img[width][height]) { height: auto; }
+
+/* Reserve icon space before Font Awesome loads (prevents layout shift) */
+i[class*="fa-"] { display: inline-block; min-width: 1em; }
